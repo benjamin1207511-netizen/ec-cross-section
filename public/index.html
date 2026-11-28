@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <base href="__BASE_PATH__">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EC Cross Section · BAMC 时间-高度剖面</title>
+  <meta name="description" content="宝安中学气象社的 EC Cross Section 时间-高度剖面工作台：相对湿度、风矢和 Omega 垂直速度等压面剖面，支持站点、模式和 PNG 导出。">
+  <meta name="theme-color" content="#eaf6ff">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="stylesheet" href="section.css?v=17">
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="https://www.bamc.top/">
+      <img src="assets/logo-192.png" alt="" width="38" height="38">
+      <span><strong>宝安中学气象社</strong><em>BAMC · PROFILE WORKSPACE</em></span>
+    </a>
+    <div class="title">
+      <h1>时间-高度剖面</h1>
+      <span>BAMC / CROSS SECTION</span>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="controls">
+      <div class="controls-head">
+        <span>PROFILE SETTINGS</span>
+        <strong>剖面设置</strong>
+      </div>
+
+      <section class="control-block">
+        <label class="control-label">地点 <b>STATION</b></label>
+        <div class="station-grid" id="station-grid"></div>
+        <p class="station-meta" id="station-meta">—</p>
+      </section>
+
+      <section class="control-block">
+        <label class="control-label">模式 <b>MODEL</b></label>
+        <div class="segment" id="model-segment"></div>
+        <p class="fixed-note">默认 240h · RH / 风矢 / Omega</p>
+      </section>
+
+      <div class="actions">
+        <button class="primary" id="refresh" type="button">生成剖面</button>
+        <button class="secondary" id="download" type="button" disabled>下载 PNG</button>
+      </div>
+    </aside>
+
+    <section class="stage">
+      <div class="stage-head">
+        <div>
+          <p>ISENTROPIC / PRESSURE-LEVEL CROSS SECTION</p>
+          <h2 id="chart-title">深圳 · 时间-高度剖面</h2>
+        </div>
+        <span class="model-badge" id="model-badge">ECMWF IFS</span>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-loading" id="loading">正在读取剖面场…</div>
+        <div class="chart-empty" id="empty" hidden>这一版没有取到剖面数据，请稍后重试。</div>
+        <svg id="chart" viewBox="0 0 1200 760" role="img" aria-labelledby="chart-title"></svg>
+      </div>
+
+      <div class="legend-row">
+        <div class="rh-legend">
+          <span>RH %</span>
+          <div class="rh-scale"></div>
+          <div class="rh-ticks"><span>0</span><span>60</span><span>80</span><span>100</span></div>
+        </div>
+        <div class="line-legend">
+          <span><i class="line dashed"></i>Omega 上升</span>
+          <span><i class="line"></i>Omega 下沉</span>
+          <span><i class="barb"></i>风矢（10 kt 一长划）</span>
+        </div>
+      </div>
+
+      <p class="footnote">
+        数据：ECMWF open-data · AIFS 0.25° / IFS 0.25° 气压层场（经 Open-Meteo 接入）。横轴为北京时间，纵轴为气压（hPa）；RH 为相对湿度填色，风矢为全风速，Omega 由垂直速度换算。
+        仅用于社团学习与日常参考，不构成官方预报。
+      </p>
+    </section>
+  </main>
+
+  <script src="section.js?v=17"></script>
+</body>
+</html>
+
