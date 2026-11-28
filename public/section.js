@@ -1,11 +1,11 @@
 'use strict';
 
 const STATIONS = [
-  { id: 'shenzhen', name: '深圳', station: '59493', latitude: 22.5431, longitude: 114.0579 },
-  { id: 'guangzhou', name: '广州', station: '59287', latitude: 23.1291, longitude: 113.2644 },
-  { id: 'qingyuan', name: '清远', station: '59280', latitude: 23.6810, longitude: 113.0560 },
-  { id: 'zhanjiang', name: '湛江', station: '59658', latitude: 21.2707, longitude: 110.3594 },
-  { id: 'hongkong', name: '香港', station: '45007', latitude: 22.3020, longitude: 114.1740 },
+  { id: 'shenzhen', name: '深圳', station: '59493' },
+  { id: 'guangzhou', name: '广州', station: '59287' },
+  { id: 'qingyuan', name: '清远', station: '59280' },
+  { id: 'zhanjiang', name: '湛江', station: '59658' },
+  { id: 'zhuhai', name: '珠海', station: '59488' },
 ];
 const MODELS = [
   { id: 'ecmwf_ifs025', label: 'ECMWF IFS', short: 'IFS' },
@@ -74,7 +74,7 @@ function buildControls() {
   });
 
   const current = station();
-  el.stationMeta.textContent = `${current.latitude.toFixed(2)}°N ${current.longitude.toFixed(2)}°E · 站点 ${current.station}`;
+  el.stationMeta.textContent = `国家站 ${current.station} · ${current.name}`;
   el.title.textContent = '剖面工作台';
   el.badge.textContent = model().label;
 }

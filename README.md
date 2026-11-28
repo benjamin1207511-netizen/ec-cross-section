@@ -7,19 +7,19 @@
 - 相对湿度 RH 填色
 - 风矢（含 925 / 1000hPa）
 - Omega 垂直速度等值线
-- 香港、深圳、广州、清远、湛江站点
+- 深圳、广州、清远、湛江、珠海站点
 - 240h 固定时长
 - 下载 PNG
 
-![香港 AIFS 剖面](docs/hk-aifs-section-chart.png)
+![深圳 AIFS 剖面](docs/shenzhen-aifs-section-chart.png)
 
 完整工作台：
 
-![剖面工作台](docs/hk-aifs-section.png)
+![剖面工作台](docs/shenzhen-aifs-section.png)
 
 移动端：控制面板上下堆叠，图表按 900px 宽度横向滑动查看。
 
-![移动端剖面](docs/hk-aifs-section-mobile.png)
+![移动端剖面](docs/shenzhen-aifs-section-mobile.png)
 
 ## 快速开始
 
@@ -45,7 +45,7 @@ npm run dev
 | ECMWF AIFS 0.25° | 1000–100hPa 温度、湿度、风、垂直速度 | Open-Meteo AIFS API |
 | ECMWF open-data | 原始模式来源 | 经 Open-Meteo 代理 |
 
-默认：**香港 45007 · ECMWF AIFS 0.25° · 240h**。
+默认：**深圳 59493 · ECMWF AIFS 0.25° · 240h**。
 
 > 这是对模式气压层场的展示和诊断，不是官方预报；预警与防灾信息以官方发布为准。
 
@@ -73,7 +73,7 @@ ec-cross-section/
 
 | 方法 | 路径 | 说明 |
 | --- | --- | --- |
-| `GET` | `/api/section?station=hongkong&model=ecmwf_aifs025_single` | 剖面 JSON |
+| `GET` | `/api/section?station=shenzhen&model=ecmwf_aifs025_single` | 剖面 JSON |
 | `GET` | `/api/health` | 健康检查 |
 | `GET` | `/api/about` | 来源说明 |
 
@@ -83,7 +83,7 @@ ec-cross-section/
 - `guangzhou` 59287
 - `qingyuan` 59280
 - `zhanjiang` 59658
-- `hongkong` 45007
+- `zhuhai` 59488
 
 `model`：
 

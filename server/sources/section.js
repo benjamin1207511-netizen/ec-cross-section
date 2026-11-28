@@ -4,11 +4,11 @@ const { fetchJson, cached } = require('../lib/http');
 const { parseLocal, dateKey, hhmm } = require('../lib/time');
 
 const STATIONS = [
-  { id: 'shenzhen', name: '深圳', station: '59493', latitude: 22.5431, longitude: 114.0579 },
-  { id: 'guangzhou', name: '广州', station: '59287', latitude: 23.1291, longitude: 113.2644 },
-  { id: 'qingyuan', name: '清远', station: '59280', latitude: 23.6810, longitude: 113.0560 },
-  { id: 'zhanjiang', name: '湛江', station: '59658', latitude: 21.2707, longitude: 110.3594 },
-  { id: 'hongkong', name: '香港', station: '45007', latitude: 22.3020, longitude: 114.1740 },
+  { id: 'shenzhen', name: '深圳', station: '59493', latitude: 22.5417, longitude: 114.0033 },
+  { id: 'guangzhou', name: '广州', station: '59287', latitude: 23.2100, longitude: 113.4822 },
+  { id: 'qingyuan', name: '清远', station: '59280', latitude: 23.7106, longitude: 113.0861 },
+  { id: 'zhanjiang', name: '湛江', station: '59658', latitude: 21.1547, longitude: 110.3033 },
+  { id: 'zhuhai', name: '珠海', station: '59488', latitude: 22.2750, longitude: 113.5669 },
 ];
 
 const MODELS = {
@@ -68,9 +68,10 @@ function parseSection(raw, station, model, hours, now = new Date()) {
     w === null || !Number.isFinite(w) ? null : Math.round(-w * 98.1 * 10) / 10
   )));
 
+  const publicStation = { id: station.id, name: station.name, station: station.station };
   return {
     ok: true,
-    station,
+    station: publicStation,
     model: model.id,
     modelLabel: model.label,
     runAt: new Date().toISOString(),
@@ -89,12 +90,12 @@ function parseSection(raw, station, model, hours, now = new Date()) {
   };
 }
 
-async function getSection({ station: stationId = 'shenzhen', model: modelId = 'ecmwf_ifs025', hours = 240, fresh = false } = {}) {
+async function getSection({ station: stationId = 'shenzhen', model: modelId = 'ecmwf_aifs025_single', hours = 240, fresh = false } = {}) {
   const station = stationById(stationId);
-  const model = MODELS[modelId] || MODELS.ecmwf_ifs025;
+  const model = MODELS[modelId] || MODELS.ecmwf_aifs025_single;
   const span = [120, 168, 240].includes(Number(hours)) ? Number(hours) : 240;
   const days = Math.ceil(span / 24) + 2;
-  const key = `section:${station.id}:${model.id}:${span}:v3`;
+  const key = `section:${station.id}:${model.id}:${span}:v4`;
   try {
     const result = await cached(key, 30 * 60 * 1000, async () => {
       const raw = await fetchJson(buildUrl(station, model, days), { timeout: 25000 });
@@ -102,7 +103,7 @@ async function getSection({ station: stationId = 'shenzhen', model: modelId = 'e
     }, { maxStaleMs: 6 * 60 * 60 * 1000 });
     return { ...result.data, stale: Boolean(result.stale), updatedAt: result.savedAt || null };
   } catch (error) {
-    return { ok: false, error: error.message, station, model: model.id, hours: span };
+    return { ok: false, error: error.message, station: { id: station.id, name: station.name, station: station.station }, model: model.id, hours: span };
   }
 }
 
