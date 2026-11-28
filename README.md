@@ -17,6 +17,10 @@
 
 ![剖面工作台](docs/hk-aifs-section.png)
 
+移动端：控制面板上下堆叠，图表按 900px 宽度横向滑动查看。
+
+![移动端剖面](docs/hk-aifs-section-mobile.png)
+
 ## 快速开始
 
 要求 **Node.js >= 20**。
