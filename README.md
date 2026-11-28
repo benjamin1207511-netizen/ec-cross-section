@@ -11,15 +11,15 @@
 - 240h 固定时长
 - 下载 PNG
 
-![深圳 AIFS 剖面](docs/shenzhen-aifs-section-chart.png)
+![深圳 EC 剖面](docs/shenzhen-ec-section-chart.png)
 
 完整工作台：
 
-![剖面工作台](docs/shenzhen-aifs-section.png)
+![剖面工作台](docs/shenzhen-ec-section.png)
 
 移动端：控制面板上下堆叠，图表按 900px 宽度横向滑动查看。
 
-![移动端剖面](docs/shenzhen-aifs-section-mobile.png)
+![移动端剖面](docs/shenzhen-ec-section-mobile.png)
 
 ## 快速开始
 
@@ -45,7 +45,7 @@ npm run dev
 | ECMWF AIFS 0.25° | 1000–100hPa 温度、湿度、风、垂直速度 | Open-Meteo AIFS API |
 | ECMWF open-data | 原始模式来源 | 经 Open-Meteo 代理 |
 
-默认：**深圳 59493 · ECMWF AIFS 0.25° · 240h**。
+默认：**深圳 59493 · ECMWF IFS（EC）· 240h**。
 
 > 这是对模式气压层场的展示和诊断，不是官方预报；预警与防灾信息以官方发布为准。
 

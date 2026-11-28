@@ -120,7 +120,7 @@ const server = http.createServer(async (req, res) => {
     if (pathname === '/api/section') {
       const section = await getSection({
         station: url.searchParams.get('station') || 'shenzhen',
-        model: url.searchParams.get('model') || 'ecmwf_aifs025_single',
+        model: url.searchParams.get('model') || 'ecmwf_ifs025',
         hours: 240,
       });
       json(res, section.ok ? 200 : 502, { section, serverTime: new Date().toISOString() });

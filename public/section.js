@@ -13,7 +13,7 @@ const MODELS = [
 ];
 const state = {
   station: 'shenzhen',
-  model: 'ecmwf_aifs025_single',
+  model: 'ecmwf_ifs025',
   hours: 240,
   layers: { rh: true, wind: true, omega: true },
   data: null,

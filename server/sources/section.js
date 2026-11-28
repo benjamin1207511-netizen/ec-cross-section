@@ -90,9 +90,9 @@ function parseSection(raw, station, model, hours, now = new Date()) {
   };
 }
 
-async function getSection({ station: stationId = 'shenzhen', model: modelId = 'ecmwf_aifs025_single', hours = 240, fresh = false } = {}) {
+async function getSection({ station: stationId = 'shenzhen', model: modelId = 'ecmwf_ifs025', hours = 240, fresh = false } = {}) {
   const station = stationById(stationId);
-  const model = MODELS[modelId] || MODELS.ecmwf_aifs025_single;
+  const model = MODELS[modelId] || MODELS.ecmwf_ifs025;
   const span = [120, 168, 240].includes(Number(hours)) ? Number(hours) : 240;
   const days = Math.ceil(span / 24) + 2;
   const key = `section:${station.id}:${model.id}:${span}:v4`;
