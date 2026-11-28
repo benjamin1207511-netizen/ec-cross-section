@@ -224,4 +224,8 @@ a { color: inherit; text-decoration: none; }
   .checks { grid-template-columns: 1fr; }
   .rh-scale, .rh-ticks { width: 120px; }
   .rh-ticks { margin-left: -126px; }
+  .chart-card { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; }
+  .chart-card #chart { width: 900px; max-width: none; }
+  .mobile-hint { display: block; margin: 7px 2px 0; font-size: 8.5px; letter-spacing: .04em; color: var(--faint); }
 }
+.mobile-hint { display: none; }
