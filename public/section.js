@@ -8,7 +8,7 @@ const STATIONS = [
   { id: 'zhuhai', name: '珠海', station: '59488' },
 ];
 const MODELS = [
-  { id: 'ecmwf_ifs025', label: 'ECMWF IFS', short: 'IFS' },
+  { id: 'ecmwf_ifs025', label: 'ECMWF IFS', short: 'EC' },
   { id: 'ecmwf_aifs025_single', label: 'ECMWF AIFS', short: 'AIFS' },
 ];
 const state = {

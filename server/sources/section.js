@@ -12,7 +12,7 @@ const STATIONS = [
 ];
 
 const MODELS = {
-  ecmwf_ifs025: { id: 'ecmwf_ifs025', label: 'ECMWF IFS 0.25°', short: 'IFS' },
+  ecmwf_ifs025: { id: 'ecmwf_ifs025', label: 'ECMWF IFS 0.25°', short: 'EC' },
   ecmwf_aifs025_single: { id: 'ecmwf_aifs025_single', label: 'ECMWF AIFS 0.25°', short: 'AIFS' },
 };
 
